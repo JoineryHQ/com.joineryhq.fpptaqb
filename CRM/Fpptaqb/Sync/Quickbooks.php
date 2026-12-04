@@ -160,6 +160,22 @@ class CRM_Fpptaqb_Sync_Quickbooks {
     // Send the invoice entity to the data service 'add' medthod.
     $invAdded = $dataService->Add($invEntity);
 
+    // Increased logging for F#2192
+    if ($invAdded instanceof \Throwable) {
+      \Civi::log()->error('fpptaqb: QuickBooks Add() returned exception', [
+        'contribution_id' => $contribution['id'],
+        'exception' => $invAdded,
+        'message' => $invAdded->getMessage(),
+        'trace' => $invAdded->getTraceAsString(),
+      ]);
+    }
+    else {
+      \Civi::log()->debug('fpptaqb: QuickBooks Add() response', [
+        'contribution_id' => $contribution['id'],
+        'response' => $invAdded,
+      ]);
+    }
+
     if ($lastError = $dataService->getLastError()) {
       $errorMessage = CRM_Fpptaqb_APIHelper::parseErrorResponse($lastError);
       throw new CRM_Fpptaqb_Exception('QuickBooks error: "' . implode("\n", $errorMessage) . '"', 503);

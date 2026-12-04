@@ -95,8 +95,8 @@ return [
     ],
     'api_output_text' => [
       'title' => E::ts('Text from API output'),
-      'sql_type' => 'varchar(2550)',
-      'input_type' => 'Text',
+      'sql_type' => 'text',
+      'input_type' => 'TextArea',
       'description' => E::ts('Text or error message extracted from API call output'),
     ],
     'api_output_error_code' => [
