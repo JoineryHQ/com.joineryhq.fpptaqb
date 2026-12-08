@@ -25,8 +25,8 @@
       </td>
       <td>{$row.total_amount|crmMoney}</td>
       <td>
-        <a href="{crmURL fb=1 p="civicrm/fpptaqb/itemaction" q="itemaction=load&type=cm&id=`$row.id`"}" class="action-item crm-hover-button crm-popup" title="Load Credit Memo">Load</a>
-        <a href="{crmURL fb=1 p="civicrm/fpptaqb/itemaction" q="itemaction=unhold&type=cm&id=`$row.id`"}" class="action-item crm-hover-button" title="Un-hold">Un-hold</a>
+        <a href="{crmURL fb=1 p="civicrm/fpptaqb/itemload" q="type=cm&id=`$row.id`"}" class="action-item crm-hover-button crm-popup" title="Load Credit Memo">Load</a>
+        <a href="{crmURL fb=1 p="civicrm/fpptaqb/itemaction" q="itemaction=unhold&type=cm&id=`$row.id`"}" class="fpptaqb-itemaction action-item crm-hover-button crm-popup" title="Un-hold">Un-hold</a>
       </td>      
     </tr>
   {/foreach}

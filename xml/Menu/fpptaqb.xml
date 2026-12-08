@@ -19,8 +19,14 @@
     <access_arguments>fpptaqb_sync_to_quickbooks</access_arguments>
   </item>
   <item>
+    <path>civicrm/fpptaqb/itemload</path>
+    <page_callback>CRM_Fpptaqb_Page_ItemLoad</page_callback>
+    <title>ItemLoad</title>
+    <access_arguments>fpptaqb_sync_to_quickbooks</access_arguments>
+  </item>
+  <item>
     <path>civicrm/fpptaqb/itemaction</path>
-    <page_callback>CRM_Fpptaqb_Page_ItemAction</page_callback>
+    <page_callback>CRM_Fpptaqb_Form_ItemAction</page_callback>
     <title>ItemAction</title>
     <access_arguments>fpptaqb_sync_to_quickbooks</access_arguments>
   </item>
