@@ -96,7 +96,7 @@ class CRM_Fpptaqb_APIHelper {
       'accessTokenKey' => $QBCredentials['accessToken'],
       'refreshTokenKey' => $QBCredentials['refreshToken'],
       'QBORealmID' => $QBCredentials['realMId'],
-      'baseUrl' => "Production",
+      'baseUrl' => Civi::settings()->get('fpptaqb_environment') ?? 'Production',
     );
 
     if ($forRefreshToken) {
